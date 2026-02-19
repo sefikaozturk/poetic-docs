@@ -1,0 +1,213 @@
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,opsz,wght@0,8..144,400;0,8..144,500;0,8..144,600;1,8..144,400;1,8..144,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Cinzel:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-parchment: #f7f2e8;
+  --color-parchment-deep: #efe8d8;
+  --color-parchment-shadow: #e0d6c0;
+  --color-ink: #1a120a;
+  --color-ink-faint: #4a3728;
+  --color-ink-ghost: #9a8878;
+  --color-gold: #c4965a;
+  --color-gold-light: #d4aa72;
+  --color-sepia: #7a5c3a;
+
+  --font-garamond: 'EB Garamond', Georgia, serif;
+  --font-cormorant: 'Cormorant Garamond', Georgia, serif;
+  --font-cinzel: 'Cinzel', serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--color-parchment);
+}
+
+body {
+  font-family: var(--font-garamond);
+  background: var(--color-parchment);
+  color: var(--color-ink);
+  min-height: 100vh;
+}
+
+/* ── TipTap prose ─────────────────────────────────── */
+
+.tiptap {
+  outline: none;
+  min-height: 100%;
+  font-size: 1.125rem;
+  line-height: 1.95;
+  color: var(--color-ink);
+  font-family: var(--font-garamond);
+}
+
+.tiptap p {
+  margin-bottom: 0.6em;
+  text-indent: 1.8em;
+}
+
+.tiptap p:first-child,
+.tiptap p.has-focus:first-child {
+  text-indent: 0;
+}
+
+.tiptap > * + * {
+  margin-top: 0;
+}
+
+.tiptap p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  color: var(--color-ink-ghost);
+  font-style: italic;
+  pointer-events: none;
+  float: left;
+  height: 0;
+  text-indent: 0;
+}
+
+.tiptap h1 {
+  font-family: var(--font-cormorant);
+  font-size: 2.2rem;
+  font-weight: 400;
+  line-height: 1.25;
+  margin: 1.5em 0 0.6em;
+  text-align: center;
+  letter-spacing: 0.03em;
+  color: var(--color-ink);
+  text-indent: 0 !important;
+}
+
+.tiptap h2 {
+  font-family: var(--font-cormorant);
+  font-size: 1.6rem;
+  font-weight: 500;
+  line-height: 1.35;
+  margin: 1.3em 0 0.4em;
+  letter-spacing: 0.01em;
+  text-indent: 0 !important;
+}
+
+.tiptap h3 {
+  font-family: var(--font-cormorant);
+  font-size: 1.2rem;
+  font-weight: 600;
+  font-style: italic;
+  margin: 1.1em 0 0.3em;
+  text-indent: 0 !important;
+}
+
+.tiptap blockquote {
+  border-left: 2px solid var(--color-gold);
+  margin: 1.5em 1.5em;
+  padding: 0.6em 1.5em;
+  font-style: italic;
+  color: var(--color-ink-faint);
+  background: var(--color-parchment-deep);
+  border-radius: 0 2px 2px 0;
+  text-indent: 0 !important;
+}
+
+.tiptap ul {
+  list-style: disc;
+  margin: 0.75em 0 0.75em 2.2em;
+  text-indent: 0 !important;
+}
+
+.tiptap ol {
+  list-style: decimal;
+  margin: 0.75em 0 0.75em 2.2em;
+  text-indent: 0 !important;
+}
+
+.tiptap li {
+  margin-bottom: 0.2em;
+  text-indent: 0 !important;
+}
+
+.tiptap strong { font-weight: 600; }
+.tiptap em { font-style: italic; }
+.tiptap u {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--color-gold);
+}
+
+.tiptap mark {
+  background: rgba(196, 150, 90, 0.2);
+  padding: 0 3px;
+  border-radius: 2px;
+}
+
+.tiptap hr {
+  border: none;
+  text-align: center;
+  margin: 2em 0;
+  text-indent: 0 !important;
+}
+
+.tiptap hr::after {
+  content: '✦  ✦  ✦';
+  color: var(--color-gold);
+  font-size: 0.75rem;
+  letter-spacing: 0.5em;
+}
+
+/* ── Collaboration cursors ────────────────────────── */
+
+.collaboration-cursor__caret {
+  border-left: 2px solid;
+  border-right: 2px solid;
+  margin-left: -1px;
+  margin-right: -1px;
+  pointer-events: none;
+  position: relative;
+  word-break: normal;
+}
+
+.collaboration-cursor__label {
+  border-radius: 3px 3px 3px 0;
+  color: #fff;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 500;
+  font-family: var(--font-garamond);
+  left: -1px;
+  line-height: normal;
+  padding: 0.1rem 0.4rem;
+  pointer-events: none;
+  position: absolute;
+  top: -1.4em;
+  user-select: none;
+  white-space: nowrap;
+}
+
+/* ── Scrollbar ────────────────────────────────────── */
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--color-parchment-deep); }
+::-webkit-scrollbar-thumb {
+  background: var(--color-parchment-shadow);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-ink-ghost); }
+
+::selection {
+  background: rgba(196, 150, 90, 0.25);
+  color: var(--color-ink);
+}
+
+/* ── Utilities ────────────────────────────────────── */
+
+.font-garamond { font-family: var(--font-garamond); }
+.font-cormorant { font-family: var(--font-cormorant); }
+.font-cinzel { font-family: var(--font-cinzel); }
+
+.text-ink { color: var(--color-ink); }
+.text-ink-faint { color: var(--color-ink-faint); }
+.text-ink-ghost { color: var(--color-ink-ghost); }
+.text-gold { color: var(--color-gold); }
+.bg-parchment { background: var(--color-parchment); }
+.bg-parchment-deep { background: var(--color-parchment-deep); }
+.border-parchment-shadow { border-color: var(--color-parchment-shadow); }
